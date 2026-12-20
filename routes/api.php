@@ -5,6 +5,12 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\BookApiController;
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('books', BookApiController::class)
+        ->names('api.books');
+});
 
 Route::post('/tokens', function (Request $request) {
     $credentials = $request->validate([
